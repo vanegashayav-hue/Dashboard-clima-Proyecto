@@ -1,9 +1,10 @@
 import { isValidSearch } from './utils/validators.js';
 import { fetchCities } from './api/geocodingApi.js';
+import { getWeather } from './services/weatherService.js';
 import { renderMessage } from './ui/messages.js';
 import { renderCityList, clearCityList } from './ui/cityList.js';
-import { getWeather } from './services/weatherService.js';
 import { renderWeather } from './ui/weatherCard.js';
+import { setLoading } from './ui/loader.js';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
@@ -20,6 +21,8 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  setLoading(true, 'Buscando...');
+
   try {
     const cities = await fetchCities(query);
 
@@ -31,16 +34,23 @@ form.addEventListener('submit', async (event) => {
     renderCityList(cities, handleCitySelect);
   } catch (error) {
     renderMessage('No fue posible obtener el clima. Intenta de nuevo.');
+  } finally {
+    // Se ejecuta siempre: con éxito, con error o con return anticipado
+    setLoading(false);
   }
 });
+
 async function handleCitySelect(city) {
   renderMessage('');
   clearCityList();
+  setLoading(true, 'Cargando información del clima...');
 
   try {
     const weather = await getWeather(city);
     renderWeather(weather);
   } catch (error) {
     renderMessage('No fue posible obtener el clima. Intenta de nuevo.');
+  } finally {
+    setLoading(false);
   }
 }
