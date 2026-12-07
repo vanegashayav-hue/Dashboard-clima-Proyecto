@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Clima</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Dashboard de Clima</h1>
+  </header>
+
+  <main>
+    <form id="search-form">
+      <input type="text" id="city-input" placeholder="Escribe una ciudad">
+      <button type="submit" id="search-button">Buscar</button>
+    </form>
+
+    <p id="message"></p>
+    <ul id="city-list"></ul>
+    <section id="weather-card"></section>
+  </main>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
