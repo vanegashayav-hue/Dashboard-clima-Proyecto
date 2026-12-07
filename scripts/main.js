@@ -2,6 +2,8 @@ import { isValidSearch } from './utils/validators.js';
 import { fetchCities } from './api/geocodingApi.js';
 import { renderMessage } from './ui/messages.js';
 import { renderCityList, clearCityList } from './ui/cityList.js';
+import { getWeather } from './services/weatherService.js';
+import { renderWeather } from './ui/weatherCard.js';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
@@ -31,8 +33,14 @@ form.addEventListener('submit', async (event) => {
     renderMessage('No fue posible obtener el clima. Intenta de nuevo.');
   }
 });
+async function handleCitySelect(city) {
+  renderMessage('');
+  clearCityList();
 
-// Por ahora solo mostramos la ciudad elegida; en la etapa 3 consultará el clima
-function handleCitySelect(city) {
-  console.log('Ciudad elegida:', city);
+  try {
+    const weather = await getWeather(city);
+    renderWeather(weather);
+  } catch (error) {
+    renderMessage('No fue posible obtener el clima. Intenta de nuevo.');
+  }
 }
