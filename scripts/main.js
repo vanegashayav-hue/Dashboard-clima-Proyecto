@@ -5,6 +5,8 @@ import { renderMessage } from './ui/messages.js';
 import { renderCityList, clearCityList } from './ui/cityList.js';
 import { renderWeather } from './ui/weatherCard.js';
 import { setLoading } from './ui/loader.js';
+import { getHistory, addToHistory, removeFromHistory } from './services/historyService.js';
+import { renderHistory } from './ui/historyList.js';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
@@ -48,9 +50,22 @@ async function handleCitySelect(city) {
   try {
     const weather = await getWeather(city);
     renderWeather(weather);
+        refreshHistory(addToHistory(city));
   } catch (error) {
     renderMessage('No fue posible obtener el clima. Intenta de nuevo.');
   } finally {
     setLoading(false);
   }
+
+function refreshHistory(items = getHistory()) {
+  renderHistory(items, handleCitySelect, handleRemove);
+}
+
+function handleRemove(id) {
+  refreshHistory(removeFromHistory(id));
+}
+
+// Al cargar la página se muestra el historial guardado
+refreshHistory();
+
 }

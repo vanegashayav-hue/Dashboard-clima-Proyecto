@@ -22,3 +22,6 @@ export const WEATHER_CODES = {
   95: 'Tormenta eléctrica',
   96: 'Tormenta eléctrica con granizo ligero', 99: 'Tormenta eléctrica con granizo fuerte',
 };
+
+export const HISTORY_KEY = 'weather-history';
+export const MAX_HISTORY = 5;
