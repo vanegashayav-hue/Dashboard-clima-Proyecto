@@ -1,15 +1,23 @@
 /* ---------- Variables y base ---------- */
 :root {
-  --bg: #eef3f8;
+  --bg-from: #fff1f7;
+  --bg-to: #f3e8ff;
   --surface: #ffffff;
-  --text: #1f2937;
-  --muted: #4b5563;
-  --primary: #0b5cad;
-  --primary-dark: #084a8c;
-  --border: #c5d0dd;
-  --danger: #8a1c1c;
-  --danger-bg: #fde8e8;
-  --radius: 12px;
+  --text: #3b2a3f;
+  --muted: #6b5470;
+  --primary: #9d3a7e;
+  --primary-dark: #7e2c64;
+  --header-from: #b0407f;
+  --header-to: #7c3aa3;
+  --soft: #fce7f3;
+  --border: #ecc6dc;
+  --focus: #db2777;
+  --danger: #9f1239;
+  --danger-bg: #ffe4ea;
+  --info-bg: #f3e8ff;
+  --info-text: #581c87;
+  --radius: 16px;
+  --shadow: 0 6px 18px rgba(157, 58, 126, 0.12);
 }
 
 *,
@@ -24,22 +32,27 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
+  background: linear-gradient(160deg, var(--bg-from), var(--bg-to));
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
 }
 
 header {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--header-from), var(--header-to));
   color: #fff;
-  padding: 1rem;
+  padding: 1.25rem 1rem;
   text-align: center;
+  box-shadow: var(--shadow);
 }
 
 header h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
 }
 
 /* ---------- Distribución (móvil: una columna) ---------- */
@@ -70,19 +83,21 @@ header h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
 }
 
 /* ---------- Botones ---------- */
 button {
   font: inherit;
   min-height: 44px; /* tamaño cómodo para tocar con el dedo */
-  padding: 0 1rem;
+  padding: 0 1.1rem;
   border: 1px solid var(--primary);
-  border-radius: 8px;
+  border-radius: 999px;
   background: var(--primary);
   color: #fff;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 button:hover:not(:disabled) {
@@ -91,7 +106,7 @@ button:hover:not(:disabled) {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #f5a623;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -110,10 +125,16 @@ button:disabled {
 .search input {
   flex: 1 1 100%;
   min-height: 44px;
-  padding: 0 0.75rem;
+  padding: 0 1rem;
   font: inherit;
+  color: var(--text);
+  background: #fffafc;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 999px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
 }
 
 #search-button {
@@ -129,12 +150,16 @@ button:disabled {
   color: var(--primary);
 }
 
+#unit-toggle button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
 #unit-toggle button:first-child {
-  border-radius: 8px 0 0 8px;
+  border-radius: 999px 0 0 999px;
 }
 
 #unit-toggle button:last-child {
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 999px 999px 0;
   margin-left: -1px;
 }
 
@@ -147,7 +172,7 @@ button:disabled {
 #message {
   margin: 0;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: 12px;
   background: var(--danger-bg);
   color: var(--danger);
 }
@@ -159,9 +184,9 @@ button:disabled {
 #loading {
   margin: 0;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: #e0efff;
-  color: #08365f;
+  border-radius: 12px;
+  background: var(--info-bg);
+  color: var(--info-text);
 }
 
 #loading::before {
@@ -201,13 +226,14 @@ button:disabled {
 #city-list button {
   width: 100%;
   text-align: left;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--text);
   border-color: var(--border);
 }
 
 #city-list button:hover:not(:disabled) {
-  background: #e6eef7;
+  background: var(--soft);
 }
 
 /* ---------- Tarjeta del clima ---------- */
@@ -220,7 +246,9 @@ button:disabled {
 }
 
 .weather__city {
-  font-size: 1.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.6rem;
+  color: var(--primary-dark);
 }
 
 .weather__place {
@@ -232,6 +260,7 @@ button:disabled {
   font-weight: 700;
   line-height: 1.1;
   margin-top: 0.5rem;
+  color: var(--primary);
 }
 
 .weather__desc {
@@ -242,13 +271,15 @@ button:disabled {
 .weather__detail {
   padding-top: 0.5rem;
   margin-top: 0.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px dashed var(--border);
 }
 
 /* ---------- Historial ---------- */
 .history h2 {
   margin: 0 0 0.75rem;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.25rem;
+  color: var(--primary-dark);
 }
 
 #history-list {
@@ -274,7 +305,7 @@ button:disabled {
 }
 
 #history-list li button:first-child:hover {
-  background: #e6eef7;
+  background: var(--soft);
 }
 
 #history-list li button:last-child {
@@ -295,7 +326,7 @@ button:disabled {
   }
 
   header h1 {
-    font-size: 1.75rem;
+    font-size: 1.9rem;
   }
 
   .search input {
