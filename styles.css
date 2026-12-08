@@ -1,5 +1,327 @@
-#unit-toggle button[aria-pressed="true"] {
-  font-weight: bold;
-  background: #333;
+/* ---------- Variables y base ---------- */
+:root {
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --primary: #0b5cad;
+  --primary-dark: #084a8c;
+  --border: #c5d0dd;
+  --danger: #8a1c1c;
+  --danger-bg: #fde8e8;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--primary);
   color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* ---------- Distribución (móvil: una columna) ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'search'
+    'results'
+    'history';
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.search { grid-area: search; }
+.results { grid-area: results; }
+.history { grid-area: history; }
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+/* ---------- Botones ---------- */
+button {
+  font: inherit;
+  min-height: 44px; /* tamaño cómodo para tocar con el dedo */
+  padding: 0 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Búsqueda ---------- */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search input {
+  flex: 1 1 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#search-button {
+  flex: 1 1 auto;
+}
+
+#unit-toggle {
+  display: flex;
+}
+
+#unit-toggle button {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+#unit-toggle button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+#unit-toggle button:last-child {
+  border-radius: 0 8px 8px 0;
+  margin-left: -1px;
+}
+
+#unit-toggle button[aria-pressed='true'] {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- Mensajes y carga ---------- */
+#message {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+#message:empty {
+  display: none;
+}
+
+#loading {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #e0efff;
+  color: #08365f;
+}
+
+#loading::before {
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.5rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loading::before { animation: none; }
+}
+
+/* ---------- Lista de ciudades ---------- */
+#city-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+#city-list:empty {
+  display: none;
+}
+
+#city-list button {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+#city-list button:hover:not(:disabled) {
+  background: #e6eef7;
+}
+
+/* ---------- Tarjeta del clima ---------- */
+#weather-card:empty {
+  display: none;
+}
+
+.weather > * {
+  margin: 0;
+}
+
+.weather__city {
+  font-size: 1.5rem;
+}
+
+.weather__place {
+  color: var(--muted);
+}
+
+.weather__temp {
+  font-size: clamp(2.5rem, 9vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0.5rem;
+}
+
+.weather__desc {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+}
+
+.weather__detail {
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Historial ---------- */
+.history h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+#history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+#history-list li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#history-list li button:first-child {
+  flex: 1;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  overflow-wrap: anywhere;
+}
+
+#history-list li button:first-child:hover {
+  background: #e6eef7;
+}
+
+#history-list li button:last-child {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+#history-list li button:last-child:hover {
+  background: var(--danger-bg);
+}
+
+/* ---------- Tablet (600px o más) ---------- */
+@media (min-width: 600px) {
+  .layout {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+  }
+
+  .search input {
+    flex: 1 1 240px;
+  }
+
+  #search-button {
+    flex: 0 0 auto;
+  }
+
+  #history-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Escritorio (900px o más) ---------- */
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      'search search'
+      'results history';
+    align-items: start;
+  }
+
+  #history-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

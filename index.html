@@ -11,26 +11,27 @@
     <h1>Dashboard de Clima</h1>
   </header>
 
-  <main>
-    <form id="search-form">
-      <input type="text" id="city-input" placeholder="Escribe una ciudad">
+  <main class="layout">
+    <form id="search-form" class="card search">
+      <input type="text" id="city-input" placeholder="Escribe una ciudad" aria-label="Ciudad">
       <button type="submit" id="search-button">Buscar</button>
-      <div id="unit-toggle">
-  <button type="button" data-unit="celsius">°C</button>
-  <button type="button" data-unit="fahrenheit">°F</button>
-</div>
+      <div id="unit-toggle" role="group" aria-label="Unidad de temperatura">
+        <button type="button" data-unit="celsius">°C</button>
+        <button type="button" data-unit="fahrenheit">°F</button>
+      </div>
     </form>
 
-    <p id="message"></p>
-    <p id="loading" hidden></p>
-    <ul id="city-list"></ul>
-    <section id="weather-card"></section>
+    <div class="results">
+      <p id="message" role="alert"></p>
+      <p id="loading" hidden></p>
+      <ul id="city-list"></ul>
+      <section id="weather-card" class="card weather"></section>
+    </div>
 
-    <section>
-  <h2>Historial</h2>
-  <ul id="history-list"></ul>
-</section>
-
+    <section class="card history">
+      <h2>Historial</h2>
+      <ul id="history-list"></ul>
+    </section>
   </main>
 
   <script type="module" src="scripts/main.js"></script>
