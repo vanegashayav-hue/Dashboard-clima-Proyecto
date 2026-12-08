@@ -25,3 +25,7 @@ export const WEATHER_CODES = {
 
 export const HISTORY_KEY = 'weather-history';
 export const MAX_HISTORY = 5;
+
+export const UNIT_KEY = 'weather-unit';
+export const DEFAULT_UNIT = 'celsius';
+export const UNITS = { celsius: '°C', fahrenheit: '°F' };

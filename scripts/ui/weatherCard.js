@@ -5,7 +5,7 @@ export function renderWeather(weather) {
   const lines = [
     ['h2', weather.name],
     ['p', place],
-    ['p', `${weather.temperature} °C`],
+    ['p', `${weather.temperature} ${weather.unitSymbol}`],
     ['p', weather.description],
     ['p', `Viento: ${weather.windSpeed} km/h`],
     ['p', `Hora de la medición: ${weather.time}`],
