@@ -29,3 +29,21 @@ export const MAX_HISTORY = 5;
 export const UNIT_KEY = 'weather-unit';
 export const DEFAULT_UNIT = 'celsius';
 export const UNITS = { celsius: '°C', fahrenheit: '°F' };
+
+// Cada nivel indica la velocidad máxima (km/h) que abarca
+// La posición en el arreglo es el grado Beaufort (0 a 12)
+export const BEAUFORT_SCALE = [
+  { max: 0, description: 'Calma' },
+  { max: 5, description: 'Ventolina' },
+  { max: 11, description: 'Brisa muy débil' },
+  { max: 19, description: 'Brisa ligera' },
+  { max: 28, description: 'Brisa moderada' },
+  { max: 38, description: 'Brisa fresca' },
+  { max: 49, description: 'Brisa fuerte' },
+  { max: 61, description: 'Viento fuerte' },
+  { max: 74, description: 'Temporal' },
+  { max: 88, description: 'Temporal fuerte' },
+  { max: 102, description: 'Temporal duro' },
+  { max: 117, description: 'Temporal muy duro' },
+  { max: Infinity, description: 'Huracán' },
+];
